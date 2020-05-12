@@ -65,11 +65,20 @@ Now, patients generated using this module should fall into the Initial Populatio
 
 The last state we will need to add is a **Procedure** state where the patient will undergo a procedure that would land them in the numerator. We will use the SNOMED code **73761001: Colonoscopy**
 
+``` cql
+define "Numerator":
+    exists "Colonoscopy Performed"
+      or exists "Fecal Occult Blood Test Performed"
+      or exists "Flexible Sigmoidoscopy Performed"
+      or exists "Fecal Immunochemical Test DNA"
+      or exists "CT Colonography Performed
+```
+
 1) Click on the **Outpatient_Encounter** state and click **+ Add State** in the top right
 2) Name your state "**Colonoscopy**"
 3) Change the state type to "**Procedure**"
 4) For **Code**, enter **73761001**
-5) For **Display, enter **Colonoscopy**
+5) For **Display**, enter **Colonoscopy**
 6) (Optional) Duration is not necessary, so we can click "**(remove)**" under the default duration
 
 Now, patients that pass through this module should land in the numerator. However, in this example, we do not want _all_ of the patients to land in the numerator. We can add a distributed transition from the Encounter state to ensure that the colonoscopy is only performed _some_ of the time:
