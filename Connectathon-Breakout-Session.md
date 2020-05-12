@@ -96,6 +96,8 @@ Now, there is a 75% chance that a patient gets the colonoscopy (numerator), and 
 
 With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients. Follow the [Developer setup and running guide](https://github.com/synthetichealth/synthea/wiki/Developer-Setup-and-Running) to see how to do so.
 
+**Download and save your module to be able to refer back to it later if you wish**
+
 ## Bonus Exercise: Create a Module for EXM165
 
 Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir4/input/pagecontent/cql/EXM165_FHIR4-8.5.000.cql), again focusing on just the initial population, denominator, and numerator.
