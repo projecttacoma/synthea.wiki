@@ -17,7 +17,7 @@ Let's build a module that will generate some test patients for EXM130 - Colorect
 
 1) Navigate to the [Module Builder Web App](https://synthetichealth.github.io/module-builder) (Chrome or Firefox is best). When it prompts you to open an existing module, select **Examplitis**
 2) Click **New Module** in the top left. You should see only two states in your module builder: **Initial** and **Terminal**
-3) (Optional) Change the name of your module by clicking the **Untitled** text and typing in a name (e.g. EXM130)
+3) Change the name of your module by clicking the **Untitled** text and typing in **EXM130**
 
 ### Initial Population: Age and Encounter
 
@@ -81,6 +81,10 @@ Now, patients that pass through this module should land in the numerator. Howeve
 5) Change **To:** to be **To: Terminal**. This transition will exit the module
 6) Click on the **Change to Remainder** text. This transition should now have weight 25% and the warning text should go away
 
-Now, there is a 75% chance that a patient gets the colonoscopy (numerator), and a 25% chance that they have the encounter without a colonoscopy (initial population/denominator)
+Now, there is a 75% chance that a patient gets the colonoscopy (numerator), and a 25% chance that they have the encounter without a colonoscopy (initial population/denominator).
+
+### Wrapping Up
+
+With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients.
 
 
