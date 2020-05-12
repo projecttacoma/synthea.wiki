@@ -2,72 +2,97 @@ To view the answer in the module builder, go to https://synthetichealth.github.i
 
 ``` JSON
 {
-  "name": "Bonus_Exercise_Module",
+  "name": "EXM165",
   "remarks": [
     "A blank module"
   ],
   "states": {
     "Initial": {
       "type": "Initial",
-      "direct_transition": "Age_Guard"
+      "direct_transition": "Diagnose_Hypertension"
     },
     "Terminal": {
       "type": "Terminal"
     },
-    "Age_Guard": {
-      "type": "Guard",
-      "allow": {
-        "condition_type": "Age",
-        "operator": ">",
-        "quantity": 40,
-        "unit": "years"
-      },
-      "distributed_transition": [
+    "Diagnose_Hypertension": {
+      "type": "ConditionOnset",
+      "assign_to_attribute": "",
+      "codes": [
         {
-          "transition": "Encounter",
-          "distribution": 0.95
-        },
-        {
-          "transition": "Terminal",
-          "distribution": 0.05
+          "system": "SNOMED-CT",
+          "code": 59621000,
+          "display": "Essential Hypertension"
         }
-      ]
+      ],
+      "direct_transition": "Hypertension_Delay"
     },
-    "Encounter": {
+    "Outpatient_Encounter": {
       "type": "Encounter",
       "encounter_class": "ambulatory",
       "reason": "",
       "codes": [
         {
           "system": "SNOMED-CT",
-          "code": 439740005,
-          "display": "Postoperative follow-up visit (procedure)"
+          "code": 185465003,
+          "display": "Weekend Visit (Procedure)"
         }
       ],
-      "direct_transition": "Medication"
+      "distributed_transition": [
+        {
+          "transition": "Record_BP",
+          "distribution": 0.75
+        },
+        {
+          "transition": "Terminal",
+          "distribution": 0.25
+        }
+      ]
     },
-    "Medication": {
-      "type": "MedicationOrder",
+    "Record_BP": {
+      "type": "MultiObservation",
+      "category": "vital-signs",
       "codes": [
         {
-          "system": "RxNorm",
-          "code": 746030,
-          "display": "RxNorm Code"
+          "system": "LOINC",
+          "code": "85354-9",
+          "display": "Blood Pressure"
         }
       ],
-      "direct_transition": "Delay_Encounter"
+      "observations": [
+        {
+          "category": "vital-signs",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8480-6",
+              "display": "Systolic Blood Pressure"
+            }
+          ],
+          "unit": "mm[Hg]",
+          "vital_sign": "Systolic Blood Pressure"
+        },
+        {
+          "category": "vital-signs",
+          "codes": [
+            {
+              "system": "LOINC",
+              "code": "8462-4",
+              "display": "Diastolic Blood Pressure"
+            }
+          ],
+          "unit": "mm[Hg]",
+          "vital_sign": "Diastolic Blood Pressure"
+        }
+      ],
+      "direct_transition": "Terminal"
     },
-    "Delay_Encounter": {
+    "Hypertension_Delay": {
       "type": "Delay",
       "exact": {
-        "quantity": 2,
-        "unit": "hours"
+        "quantity": 3,
+        "unit": "months"
       },
-      "direct_transition": "End_Encounter"
-    },
-    "End_Encounter": {
-      "type": "EncounterEnd",
-      "direct_transition": "Terminal"
+      "direct_transition": "Outpatient_Encounter"
     }
   }
 }
