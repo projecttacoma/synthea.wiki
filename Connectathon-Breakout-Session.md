@@ -85,6 +85,16 @@ Now, there is a 75% chance that a patient gets the colonoscopy (numerator), and 
 
 ### Wrapping Up
 
-With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients.
+With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients. Follow the [Developer setup and running guide](https://github.com/synthetichealth/synthea/wiki/Developer-Setup-and-Running) to see how to do so.
+
+## Bonus Exercise: Create a Module without Step-by-step Instructions
+
+Using the lessons we've learned in the previous exercise, let's try to create a module just based on criteria written in english. The criteria is as follows
+
+* The module should not process unless the patient is over the age of 40
+* For the first step in the module, there should be a 5% chance that the module ends, and a 95% chance that the module moves to a new Encounter state with SNOMED code 439740005 and display "Postoperative follow-up visit (procedure)"
+* After the Encounter, the module should then move to a state that places a MedicationOrder for RxNorm code 746030  display "Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet"
+* The module should wait 2 hours before continuing
+* The encounter should end after the 2 hour wait period, then end the module
 
 
