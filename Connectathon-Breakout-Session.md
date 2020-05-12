@@ -106,6 +106,6 @@ Using the lessons we've learned in the previous exercise, let's try to create a 
 * The module should wait 2 hours before continuing
 * The encounter should end after the 2 hour wait period, then end the module
 
-(EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer)
+(EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer))
 
 
