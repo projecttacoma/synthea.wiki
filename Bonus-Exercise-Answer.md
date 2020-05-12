@@ -9,7 +9,7 @@ To view the answer in the module builder, go to https://synthetichealth.github.i
   "states": {
     "Initial": {
       "type": "Initial",
-      "direct_transition": "Diagnose_Hypertension"
+      "direct_transition": "Age_Guard"
     },
     "Terminal": {
       "type": "Terminal"
@@ -93,6 +93,29 @@ To view the answer in the module builder, go to https://synthetichealth.github.i
         "unit": "months"
       },
       "direct_transition": "Outpatient_Encounter"
+    },
+    "Age_Guard": {
+      "type": "Guard",
+      "allow": {
+        "condition_type": "And",
+        "conditions": [
+          {
+            "condition_type": "Age",
+            "operator": ">=",
+            "quantity": 18,
+            "unit": "years",
+            "value": 0
+          },
+          {
+            "condition_type": "Age",
+            "operator": "<=",
+            "quantity": 85,
+            "unit": "years",
+            "value": 0
+          }
+        ]
+      },
+      "direct_transition": "Diagnose_Hypertension"
     }
   }
 }
