@@ -96,15 +96,22 @@ Now, there is a 75% chance that a patient gets the colonoscopy (numerator), and 
 
 With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients. Follow the [Developer setup and running guide](https://github.com/synthetichealth/synthea/wiki/Developer-Setup-and-Running) to see how to do so.
 
-## Bonus Exercise: Create a Module without Step-by-step Instructions
+## Bonus Exercise: Create a Module for EXM165
 
-Using the lessons we've learned in the previous exercise, let's try to create a module just based on criteria written in english. The criteria is as follows
+### Codes
 
-* The module should not process unless the patient is over the age of 40
-* For the first step in the module, there should be a 5% chance that the module ends, and a 95% chance that the module moves to a new Encounter state with SNOMED code 439740005 and display "Postoperative follow-up visit (procedure)"
-* After the Encounter, the module should then move to a state that places a MedicationOrder for RxNorm code 746030  display "Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet"
-* The module should wait 2 hours before continuing
-* The encounter should end after the 2 hour wait period, then end the module
+Use the following codes for the states you build:
+
+* SNOMED-CT 59621000: Essential Hypertension
+* SNOMED-CT 185465003: Weekend Visit (Procedure)
+* LOINC 85354-9: Blood Pressure
+* LOINC 8480-6: Systolic Blood Pressure
+* LOINC 8462-4: Diastolic Blood Pressure
+
+Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir4/input/pagecontent/cql/EXM165_FHIR4-8.5.000.cql), again focusing on just the initial population, denominator, and numerator.
+
+* For the initial population/denominator, we will need an essential hypertension diagnosis and an outpatient encounter
+* For the numerator, we will need do perform a blood pressure reading. (HINT: the `MultiObservation` state in Synthea is very useful for observations that have multiple components. [example](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#multiobservation))
 
 (EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer))
 
