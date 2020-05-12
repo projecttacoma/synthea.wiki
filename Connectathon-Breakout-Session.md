@@ -98,6 +98,13 @@ With this module, we now have the ability to generate some test patients for EXM
 
 ## Bonus Exercise: Create a Module for EXM165
 
+Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir4/input/pagecontent/cql/EXM165_FHIR4-8.5.000.cql), again focusing on just the initial population, denominator, and numerator.
+
+Remember to familiarize yourself with the states available in Synthea, listed on [this page](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States).
+
+* For the initial population/denominator, we will need an essential hypertension diagnosis and an outpatient encounter
+* For the numerator, we will need do perform a blood pressure reading. (HINT: the `MultiObservation` state in Synthea is very useful for observations that have multiple components. [Example](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#multiobservation))
+
 ### Codes
 
 Use the following codes for the states you build:
@@ -107,11 +114,6 @@ Use the following codes for the states you build:
 * LOINC 85354-9: Blood Pressure
 * LOINC 8480-6: Systolic Blood Pressure
 * LOINC 8462-4: Diastolic Blood Pressure
-
-Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir4/input/pagecontent/cql/EXM165_FHIR4-8.5.000.cql), again focusing on just the initial population, denominator, and numerator.
-
-* For the initial population/denominator, we will need an essential hypertension diagnosis and an outpatient encounter
-* For the numerator, we will need do perform a blood pressure reading. (HINT: the `MultiObservation` state in Synthea is very useful for observations that have multiple components. [example](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#multiobservation))
 
 (EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer))
 
