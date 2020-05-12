@@ -69,7 +69,10 @@ To view the answer in the module builder, go to https://synthetichealth.github.i
             }
           ],
           "unit": "mm[Hg]",
-          "vital_sign": "Systolic Blood Pressure"
+          "range": {
+            "low": 100,
+            "high": 140
+          }
         },
         {
           "category": "vital-signs",
@@ -81,7 +84,10 @@ To view the answer in the module builder, go to https://synthetichealth.github.i
             }
           ],
           "unit": "mm[Hg]",
-          "vital_sign": "Diastolic Blood Pressure"
+          "range": {
+            "low": 60,
+            "high": 90
+          }
         }
       ],
       "direct_transition": "Terminal"
