@@ -1,4 +1,4 @@
-To view the answer in the module builder, go to https://synthetichealth.github.io/module-builder/ and click "Paste JSON, then paste the following contents and click "Load":
+To view the answer in the module builder, go to https://synthetichealth.github.io/module-builder/ and click "Paste JSON", then paste the following contents and click "Load":
 
 ``` JSON
 {
