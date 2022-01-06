@@ -98,27 +98,6 @@ With this module, we now have the ability to generate some test patients for EXM
 
 **Download and save your module to be able to refer back to it later if you wish**
 
-## Bonus Exercise: Create a Module for EXM165
-
-Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir401/input/pagecontent/cql/EXM165-9.0.000.cql), again focusing on just the initial population, denominator, and numerator.
-
-Remember to familiarize yourself with the states available in Synthea, listed on [this page](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States).
-
-* For the initial population/denominator, we will need an essential hypertension diagnosis and an outpatient encounter
-* For the numerator, we will need do perform a blood pressure reading. (HINT: the `MultiObservation` state in Synthea is very useful for observations that have multiple components. [Example](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#multiobservation))
-
-### Codes
-
-Use the following codes for the states you build:
-
-* SNOMED-CT 59621000: Essential Hypertension
-* SNOMED-CT 185465003: Weekend Visit (Procedure)
-* LOINC 85354-9: Blood Pressure
-* LOINC 8480-6: Systolic Blood Pressure
-* LOINC 8462-4: Diastolic Blood Pressure
-
-(EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer))
-
 ## Bonus Exercise: Generate Patients
 
 ### Prerequisites
@@ -187,3 +166,24 @@ BUILD SUCCESSFUL in 27s
 ```
 
 FHIR Patient Bundles will be written to the `output/fhir` directory. Open this directory in VS Code to view the patient JSON files. You will see that some of these patients will have Procedure resources that indicate a received Colonoscopy procedure, as well as the necessary outpatient Encounter resource.
+
+## Bonus Exercise: Create a Module for EXM165
+
+Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir401/input/pagecontent/cql/EXM165-9.0.000.cql), again focusing on just the initial population, denominator, and numerator.
+
+Remember to familiarize yourself with the states available in Synthea, listed on [this page](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States).
+
+* For the initial population/denominator, we will need an essential hypertension diagnosis and an outpatient encounter
+* For the numerator, we will need do perform a blood pressure reading. (HINT: the `MultiObservation` state in Synthea is very useful for observations that have multiple components. [Example](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#multiobservation))
+
+### Codes
+
+Use the following codes for the states you build:
+
+* SNOMED-CT 59621000: Essential Hypertension
+* SNOMED-CT 185465003: Weekend Visit (Procedure)
+* LOINC 85354-9: Blood Pressure
+* LOINC 8480-6: Systolic Blood Pressure
+* LOINC 8462-4: Diastolic Blood Pressure
+
+(EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer))
