@@ -100,7 +100,7 @@ With this module, we now have the ability to generate some test patients for EXM
 
 ## Bonus Exercise: Create a Module for EXM165
 
-Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir4/input/pagecontent/cql/EXM165_FHIR4-8.5.000.cql), again focusing on just the initial population, denominator, and numerator.
+Using the lessons we've learned in the previous exercise, let's try to create a module based on the [CQL for EXM165](https://github.com/DBCG/connectathon/blob/master/fhir401/input/pagecontent/cql/EXM165-9.0.000.cql), again focusing on just the initial population, denominator, and numerator.
 
 Remember to familiarize yourself with the states available in Synthea, listed on [this page](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States).
 
