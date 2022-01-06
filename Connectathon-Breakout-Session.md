@@ -21,7 +21,7 @@ Let's build a module that will generate some test patients for EXM130 - Colorect
 
 ### Initial Population: Age and Encounter
 
-From the [EXM130 CQL](https://github.com/DBCG/connectathon/blob/master/fhir4/input/pagecontent/cql/EXM130_FHIR4-7.2.000.cql), we have the following definition for the Initial Population of EXM130:
+From the [EXM130 CQL](https://github.com/DBCG/connectathon/blob/master/fhir401/input/pagecontent/cql/EXM130-7.3.000.cql), we have the following definition for the Initial Population of EXM130:
 
 ``` cql
 define "Initial Population":
@@ -54,7 +54,7 @@ Now, our module will not be processed unless a patient is in the valid age range
 In the CQL above, we also need the patient to have a qualifying outpatient encounter. We will use the SNOMED code **185465003: Weekend visit (procedure)**
 
 1) Click on the **Age_Guard** state and click **+ Add State** in the top right
-2) Name your state "**Outpatient_Encounter**
+2) Name your state "**Outpatient_Encounter**"
 3) Change the state type to **Encounter**
 4) Under **Code**, enter **185465003**
 5) Under **Display**, enter **Weekend visit (procedure)**
@@ -94,7 +94,7 @@ Now, there is a 75% chance that a patient gets the colonoscopy (numerator), and 
 
 ### Wrapping Up
 
-With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients. Follow the [Developer setup and running guide](https://github.com/synthetichealth/synthea/wiki/Developer-Setup-and-Running) to see how to do so.
+With this module, we now have the ability to generate some test patients for EXM130 on-demand using Synthea! You can click on the **Download** button in the top left, and the app will display the generated JSON of the module. We can download this file, and run patient generation in Synthea using Java in order to generate patients. Follow the [Developer setup and running guide](https://github.com/synthetichealth/synthea/wiki/Developer-Setup-and-Running) to see how to do so. Also, refer to the bonus exercise below.
 
 **Download and save your module to be able to refer back to it later if you wish**
 
@@ -119,4 +119,71 @@ Use the following codes for the states you build:
 
 (EXAMPLE ANSWER [HERE](https://github.com/projecttacoma/synthea/wiki/Bonus-Exercise-Answer))
 
+## Bonus Exercise: Generate Patients
 
+### Prerequisites
+
+* Java 1.8 or above (select JDK, not JRE install)
+* [Git](https://git-scm.com/downloads)
+* Code editor [VS Code](https://code.visualstudio.com/) is recommended
+* Basic terminal knowledge
+
+In order to generate patients using a newly-created module, we will need to download the Synthea source code and use the provided script to generate patients that will pass through our module.
+
+Open up a terminal and use git to download the Synthea source code:
+
+```
+git clone https://github.com/synthetichealth/synthea.git
+cd synthea # change directory into the source code
+```
+
+Next, we need to add our newly-created module JSON to the `src/main/resources/modules` directory in order for Synthea to pick it up during patient generation:
+
+1) Download the EXM130 module JSON from the module builder app by clicking "Download" at the top
+2) Save the downloaded `exm130.json` file to the `src/main/resources/modules` directory within the Synthea source code
+
+Now we can generate some FHIR Patient Bundles that we can use as quality measure test data:
+
+```
+./run_synthea -p 10 -m "exm130"
+```
+
+* `-p` is an argument that represents the number of patients you wish to generate. In this case, 10
+* `-m` is an argument that _restricts_ Synthea to only run certain modules, in addition to the core modules that Synthea always includes by default (e.g. Annual physical, Immunizations, etc.). We make use of this feature to keep the patient records a little smaller for our testing purposes, as the only modules run are the core modules as well as the new EXM130 module that we have just created.
+
+The output should resemble the following:
+
+```
+...
+Loading module modules/exm130.json
+Running with options:
+Population: 10
+Seed: 1641495325420
+Provider Seed:1641495325420
+Reference Time: 1641495325420
+Location: Massachusetts
+Min Age: 0
+Max Age: 140
+Modules: EXM130 Module
+       > [1 loaded]
+4 -- Deshawn686 Murphy561 (9 y/o M) Boston, Massachusetts
+7 -- Ernesto186 Barajas558 (29 y/o M) Boston, Massachusetts
+6 -- Margaretta466 Carroll471 (32 y/o F) Fall River, Massachusetts
+8 -- Roscoe437 Smith67 (47 y/o M) Stoughton, Massachusetts
+2 -- Jay242 Connelly992 (43 y/o M) Uxbridge, Massachusetts DECEASED
+3 -- Claretha922 Harris789 (56 y/o F) Greenfield, Massachusetts
+1 -- Robbin22 Pfannerstill264 (55 y/o F) Dennis, Massachusetts
+5 -- Gerald181 Ondricka197 (66 y/o M) Medford, Massachusetts
+10 -- Marya246 Schneider199 (21 y/o F) Nantucket, Massachusetts
+9 -- Aron520 Mertz280 (31 y/o M) Seekonk, Massachusetts
+2 -- Teodoro374 Stark857 (101 y/o M) Uxbridge, Massachusetts
+Records: total=11, alive=10, dead=1
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
+Use '--warning-mode all' to show the individual deprecation warnings.
+See https://docs.gradle.org/7.0.2/userguide/command_line_interface.html#sec:command_line_warnings
+
+BUILD SUCCESSFUL in 27s
+```
+
+FHIR Patient Bundles will be written to the `output/fhir` directory. Open this directory in VS Code to view the patient JSON files. You will see that some of these patients will have Procedure resources that indicate a received Colonoscopy procedure, as well as the necessary outpatient Encounter resource.
